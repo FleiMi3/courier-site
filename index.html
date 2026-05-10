@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Работа курьером</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+        <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:#081120;
+            overflow-x:hidden;
+            color:white;
+        }
+
+        /* =======================================================
+        BACKGROUND
+        ======================================================= */
+
+        .hero{
+            position:relative;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:30px 20px;
+            overflow:hidden;
+        }
+
+        /* ОСНОВНОЙ ФОН */
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            inset:0;
+
+            background:
+            linear-gradient(
+                rgba(5,10,25,.82),
+                rgba(5,10,25,.92)
+            ),
+            url('https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=1974&auto=format&fit=crop')
+            center/cover no-repeat;
+
+            transform:scale(1.08);
+
+            animation:bgZoom 18s ease-in-out infinite alternate;
+
+            z-index:0;
+        }
+
+        /* ДОП. КУРЬЕРСКИЕ ИКОНКИ */
+
+        .delivery-icons{
+            position:absolute;
+            inset:0;
+            overflow:hidden;
+            z-index:1;
+            pointer-events:none;
+        }
+
+        .delivery-icons i{
+            position:absolute;
+            color:rgba(255,255,255,.05);
+            font-size:42px;
+
+            animation:floatIcons linear infinite;
+        }
+
+        /* позиции */
+
+        .delivery-icons i:nth-child(1){
+            top:10%;
+            left:8%;
+            animation-duration:18s;
+        }
+
+        .delivery-icons i:nth-child(2){
+            top:20%;
+            right:12%;
+            animation-duration:22s;
+        }
+
+        .delivery-icons i:nth-child(3){
+            bottom:18%;
+            left:10%;
+            animation-duration:20s;
+        }
+
+        .delivery-icons i:nth-child(4){
+            bottom:12%;
+            right:8%;
+            animation-duration:24s;
+        }
+
+        .delivery-icons i:nth-child(5){
+            top:48%;
+            left:50%;
+            animation-duration:28s;
+        }
+
+        @keyframes floatIcons{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-20px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        @keyframes bgZoom{
+            from{
+                transform:scale(1.08);
+            }
+            to{
+                transform:scale(1.14);
+            }
+        }
+
+        /* =======================================================
+        GLOW
+        ======================================================= */
+
+        .glow{
+            position:absolute;
+            border-radius:50%;
+            filter:blur(120px);
+            opacity:.22;
+            animation:float 10s ease-in-out infinite;
+        }
+
+        .glow1{
+            width:420px;
+            height:420px;
+            background:#2563eb;
+            top:-120px;
+            right:-120px;
+        }
+
+        .glow2{
+            width:350px;
+            height:350px;
+            background:#22c55e;
+            bottom:-100px;
+            left:-80px;
+            animation-delay:2s;
+        }
+
+        @keyframes float{
+            0%{
+                transform:translateY(0px);
+            }
+            50%{
+                transform:translateY(-25px);
+            }
+            100%{
+                transform:translateY(0px);
+            }
+        }
+
+        /* =======================================================
+        CONTENT
+        ======================================================= */
+
+        .content{
+            position:relative;
+            z-index:10;
+            width:100%;
+            max-width:760px;
+        }
+
+        /* =======================================================
+        BADGE
+        ======================================================= */
+
+        .badge{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+
+            padding:12px 18px;
+
+            border-radius:100px;
+
+            background:rgba(255,255,255,.08);
+
+            border:1px solid rgba(255,255,255,.1);
+
+            backdrop-filter:blur(10px);
+
+            margin-bottom:24px;
+
+            animation:fadeUp 1s ease;
+        }
+
+        .badge i{
+            color:#22c55e;
+        }
+
+        /* =======================================================
+        TITLE
+        ======================================================= */
+
+        h1{
+            font-size:68px;
+            line-height:1;
+            font-weight:900;
+
+            margin-bottom:22px;
+
+            animation:fadeUp 1.1s ease;
+        }
+
+        .highlight{
+            background:linear-gradient(90deg,#60a5fa,#22c55e);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .subtext{
+            font-size:22px;
+            line-height:1.7;
+            color:#dbeafe;
+
+            margin-bottom:36px;
+
+            animation:fadeUp 1.2s ease;
+        }
+
+        /* =======================================================
+        FEATURES
+        ======================================================= */
+
+        .features{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:14px;
+
+            margin-bottom:42px;
+        }
+
+        .feature{
+            background:rgba(255,255,255,.08);
+
+            border:1px solid rgba(255,255,255,.08);
+
+            backdrop-filter:blur(12px);
+
+            padding:16px;
+
+            border-radius:18px;
+
+            transition:.3s;
+
+            animation:fadeUp 1.3s ease;
+
+            min-height:88px;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .feature-top{
+            font-size:24px;
+            margin-bottom:8px;
+        }
+
+        .feature-text{
+            font-size:14px;
+            line-height:1.4;
+            color:#e2e8f0;
+        }
+
+        .feature:hover{
+            transform:translateY(-4px);
+            background:rgba(255,255,255,.12);
+        }
+
+        /* =======================================================
+        BUTTONS
+        ======================================================= */
+
+        .buttons{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .btn{
+            position:relative;
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:14px;
+
+            text-decoration:none;
+            color:white;
+
+            font-size:22px;
+            font-weight:700;
+
+            padding:22px;
+
+            border-radius:24px;
+
+            overflow:hidden;
+
+            transition:.3s;
+
+            animation:fadeUp 1.4s ease;
+
+            backdrop-filter:blur(10px);
+        }
+
+        .btn::before{
+            content:'';
+            position:absolute;
+            inset:0;
+            background:linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent);
+
+            transform:translateX(-100%);
+        }
+
+        .btn:hover::before{
+            animation:shine 1s;
+        }
+
+        @keyframes shine{
+            100%{
+                transform:translateX(200%);
+            }
+        }
+
+        .btn:hover{
+            transform:translateY(-4px) scale(1.01);
+        }
+
+        .whatsapp{
+            background:linear-gradient(135deg,#22c55e,#15803d);
+
+            box-shadow:
+            0 0 25px rgba(34,197,94,.25),
+            0 0 60px rgba(34,197,94,.12);
+        }
+
+        .telegram{
+            background:linear-gradient(135deg,#38bdf8,#2563eb);
+
+            box-shadow:
+            0 0 25px rgba(59,130,246,.25),
+            0 0 60px rgba(59,130,246,.12);
+        }
+
+        .phone{
+            background:linear-gradient(135deg,#f59e0b,#ea580c);
+
+            box-shadow:
+            0 0 25px rgba(249,115,22,.25),
+            0 0 60px rgba(249,115,22,.12);
+        }
+
+        .btn i{
+            font-size:26px;
+        }
+
+        /* =======================================================
+        SALARY
+        ======================================================= */
+
+        .money{
+            margin-top:38px;
+
+            background:rgba(255,255,255,.08);
+
+            border:1px solid rgba(255,255,255,.08);
+
+            backdrop-filter:blur(16px);
+
+            padding:28px;
+
+            border-radius:28px;
+
+            animation:fadeUp 1.5s ease;
+
+            box-shadow:
+            0 0 40px rgba(37,99,235,.15);
+        }
+
+        .money-title{
+            color:#bfdbfe;
+            font-size:18px;
+            margin-bottom:10px;
+        }
+
+        .money-amount{
+            font-size:54px;
+            font-weight:900;
+
+            background:linear-gradient(90deg,#60a5fa,#22c55e);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .money-small{
+            margin-top:12px;
+            color:#cbd5e1;
+        }
+
+        /* =======================================================
+        ANIMATION
+        ======================================================= */
+
+        @keyframes fadeUp{
+
+            from{
+                opacity:0;
+                transform:translateY(35px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0px);
+            }
+        }
+
+        /* =======================================================
+        MOBILE
+        ======================================================= */
+
+        @media(max-width:768px){
+
+            h1{
+                font-size:42px;
+            }
+
+            .subtext{
+                font-size:18px;
+            }
+
+            .btn{
+                font-size:18px;
+                padding:18px;
+            }
+
+            .money-amount{
+                font-size:38px;
+            }
+
+            .features{
+                grid-template-columns:1fr 1fr;
+                gap:12px;
+            }
+
+            .feature{
+                min-height:95px;
+                padding:14px;
+            }
+
+            .feature-top{
+                font-size:22px;
+            }
+
+            .feature-text{
+                font-size:13px;
+            }
+        }
+
+        </style>
+    </head>
+
+<body>
+
+    <section class="hero">
+
+        <div class="glow glow1"></div>
+        <div class="glow glow2"></div>
+
+        <!-- DELIVERY ICONS -->
+
+        <div class="delivery-icons">
+
+        <i class="fa-solid fa-motorcycle"></i>
+        <i class="fa-solid fa-bicycle"></i>
+        <i class="fa-solid fa-box"></i>
+        <i class="fa-solid fa-bag-shopping"></i>
+        <i class="fa-solid fa-location-dot"></i>
+
+        </div>
+
+        <div class="content">
+
+        <div class="badge">
+        <i class="fa-solid fa-bolt"></i>
+        Набор курьеров открыт
+        </div>
+
+        <h1>
+        Работа курьером<br>
+        с доходом до<br>
+        <span class="highlight">340 000 ₽</span>
+        </h1>
+
+        <div class="subtext">
+
+        Подключаем к сервисам:
+        Яндекс Еда, Самокат,
+        Ozon Fresh, Купер,
+        Магнит, ВкусВилл,
+        X5 и другим.
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="features">
+
+        <div class="feature">
+        <div class="feature-top">⚡</div>
+        <div class="feature-text">
+        Быстрое подключение
+        </div>
+        </div>
+
+        <div class="feature">
+        <div class="feature-top">🛵</div>
+        <div class="feature-text">
+        Скидки на аренду электровело
+        </div>
+        </div>
+
+        <div class="feature">
+        <div class="feature-top">💸</div>
+        <div class="feature-text">
+        Выплаты каждую неделю
+        </div>
+        </div>
+
+        <div class="feature">
+        <div class="feature-top">📱</div>
+        <div class="feature-text">
+        Работа через приложение
+        </div>
+        </div>
+
+        <div class="feature">
+        <div class="feature-top">🕒</div>
+        <div class="feature-text">
+        Свободный график
+        </div>
+        </div>
+
+        <div class="feature">
+        <div class="feature-top">🔥</div>
+        <div class="feature-text">
+        Бонусы новым курьерам
+        </div>
+        </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+        <a href="https://wa.me/79999999999"
+        class="btn whatsapp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+        Написать в WhatsApp
+
+        </a>
+
+        <a href="https://t.me/username"
+        class="btn telegram">
+
+        <i class="fa-brands fa-telegram"></i>
+        Написать в Telegram
+
+        </a>
+
+        <a href="tel:+79999999999"
+        class="btn phone">
+
+        <i class="fa-solid fa-phone"></i>
+        Позвонить сейчас
+
+        </a>
+
+        </div>
+
+        <!-- MONEY -->
+
+        <div class="money">
+
+        <div class="money-title">
+        Средний доход курьеров
+        </div>
+
+        <div class="money-amount">
+        6 000 – 12 000 ₽/день
+        </div>
+
+        <div class="money-small">
+        Без опыта • Пешком / Вело / Авто
+        </div>
+
+        </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -613,6 +613,37 @@
 
         </div>
 
+        <div>
+        <form id="leadForm">
+            <input type="text" name="name" placeholder="Ваше ФИО" required />
+            <input type="tel" name="phone" placeholder="Телефон" required />
+            <input type="text" name="city" placeholder="Город" required />
+    
+            <button type="submit">Стать курьером</button>
+        </form>
+
+        <script>
+        document.getElementById("leadForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+        
+          const formData = {
+            name: e.target.name.value,
+            phone: e.target.phone.value,
+            city: e.target.city.value
+          };
+        
+          await fetch("https://citykurer-backend-production.up.railway.app/lead", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+          });
+        
+          alert("Заявка отправлена!");
+        });
+        </script>
+        </div>    
         <!-- MONEY -->
 
         <div class="money">
